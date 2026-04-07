@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>iStore | Премиальные устройства Apple</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Яндекс Карты API -->
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=8bad806f-a64a-4922-9ff1-b5b4300cac96&lang=ru_RU" type="text/javascript"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .main-header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 16px 0;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1d1d1f, #86868b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo i {
+            background: none;
+            color: #0071e3;
+            font-size: 28px;
+            margin-right: 6px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1d1d1f;
+            font-weight: 500;
+            margin-left: 28px;
+            transition: color 0.2s;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover {
+            color: #0071e3;
+        }
+
+        .hero {
+            background: linear-gradient(145deg, #ffffff 0%, #fafafc 100%);
+            border-radius: 42px;
+            margin: 32px 0 40px;
+            padding: 48px 40px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #1d1d1f, #3a3a3e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #6e6e73;
+            max-width: 80%;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 32px;
+            margin: 48px 0;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e8e8ed;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 48px rgba(0,0,0,0.08);
+            border-color: #d2d2d7;
+        }
+
+        .card-img {
+            background: linear-gradient(135deg, #fbfbfd, #ffffff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 32px 24px;
+            border-bottom: 1px solid #f0f0f2;
+            min-height: 340px;
+        }
+
+        .card-img img {
+            max-width: 100%;
+            height: auto;
+            max-height: 280px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .card-img img {
+            transform: scale(1.03);
+        }
+
+        .card-content {
+            padding: 24px 28px 32px;
+        }
+
+        .product-title {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 12px;
+        }
+
+        .specs {
+            font-size: 15px;
+            color: #6e6e73;
+            margin: 16px 0;
+            line-height: 1.4;
+        }
+
+        .specs i {
+            width: 24px;
+            color: #0071e3;
+            margin-right: 8px;
+        }
+
+        .price-badge {
+            font-weight: 700;
+            font-size: 28px;
+            margin: 20px 0 12px;
+            color: #1d1d1f;
+        }
+
+        .price-old {
+            font-size: 16px;
+            color: #86868b;
+            text-decoration: line-through;
+            margin-left: 12px;
+            font-weight: 400;
+        }
+
+        .installment {
+            font-size: 14px;
+            color: #30b158;
+            font-weight: 500;
+            margin-top: -8px;
+            margin-bottom: 16px;
+        }
+
+        .btn-order {
+            background: #0071e3;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 980px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-order:hover {
+            background: #005bbf;
+            transform: scale(0.98);
+        }
+
+        .info-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 60px 0;
+            background: #ffffff;
+            border-radius: 48px;
+            padding: 40px;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.04);
+        }
+
+        .contact-form h3, .map-block h3 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 18px;
+            border: 1px solid #c6c6c8;
+            font-family: inherit;
+            font-size: 16px;
+            background: #fff;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #0071e3;
+            box-shadow: 0 0 0 4px rgba(0,113,227,0.1);
+        }
+
+        .submit-btn {
+            background: #1d1d1f;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .address-card {
+            background: #f5f5f7;
+            padding: 24px;
+            border-radius: 28px;
+            margin-bottom: 24px;
+        }
+
+        .address-card i {
+            width: 32px;
+            color: #0071e3;
+            margin-right: 12px;
+        }
+
+        #map {
+            width: 100%;
+            height: 350px;
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid #e3e3e8;
+        }
+
+        footer {
+            border-top: 1px solid #d9d9df;
+            padding: 32px 0;
+            margin-top: 20px;
+            text-align: center;
+            color: #6e6e73;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 800px) {
+            .info-section {
+                grid-template-columns: 1fr;
+            }
+            .hero p {
+                max-width: 100%;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #1d1d1f;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-size: 14px;
+            z-index: 200;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-header">
+    <div class="container header-inner">
+        <div class="logo">
+            <i class="fab fa-apple"></i> iStore<span style="font-weight:400"> | Premium</span>
+        </div>
+        <div class="nav-links">
+            <a href="#">iPhone</a>
+            <a href="#">iPad</a>
+            <a href="#">Mac</a>
+            <a href="#contacts">Контакты</a>
+            <a href="#order">Заявка</a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="hero">
+        <h1>Технологии будущего.<br>Доступны сегодня.</h1>
+        <p>Официальный реселлер Apple в России. Оригинальная техника, гарантия, быстрая доставка и сервис премиум-класса.</p>
+    </div>
+
+    <div class="products-grid">
+        <!-- iPhone 17 Pro Max с реальным фото -->
+        <div class="product-card" id="iphone-card">
+            <div class="card-img">
+                <img src="https://cdn.pixabay.com/photo/2023/12/07/14/26/iphone-8436469_1280.png" alt="iPhone 17 Pro Max Cosmic Orange" onerror="this.src='https://placehold.co/600x400/1a1a1a/white?text=iPhone+17+Pro+Max'">
+            </div>
+            <div class="card-content">
+                <div class="product-title">iPhone 17 Pro Max<br><span style="font-size: 16px; color:#6e6e73;">512GB | Cosmic Orange</span></div>
+                <div class="specs">
+                    <i class="fas fa-mobile-alt"></i> 6.9" OLED 120Hz, 3000 нит<br>
+                    <i class="fas fa-microchip"></i> Чип A19 Pro, 12ГБ ОЗУ<br>
+                    <i class="fas fa-camera"></i> Тройная 48МП + перископ<br>
+                    <i class="fas fa-battery-full"></i> До 39ч видео, 5088 мАч
+                </div>
+                <div class="price-badge">
+                    109 990 ₽
+                    <span class="price-old">189 990 ₽</span>
+                </div>
+                <div class="installment"><i class="fas fa-credit-card"></i> от 4 583 ₽/мес в рассрочку 0%</div>
+                <button class="btn-order order-trigger" data-product="iPhone 17 Pro Max 512GB Cosmic Orange"><i class="fas fa-shopping-bag"></i> Оформить заказ</button>
+            </div>
+        </div>
+
+        <!-- iPad Pro M5 с реальным фото -->
+        <div class="product-card" id="ipad-card">
+            <div class="card-img">
+                <img src="https://cdn.pixabay.com/photo/2022/04/01/05/51/ipad-7104075_1280.png" alt="iPad Pro M5" onerror="this.src='https://placehold.co/600x400/1a1a1a/white?text=iPad+Pro+M5'">
+            </div>
+            <div class="card-content">
+                <div class="product-title">iPad Pro M5<br><span style="font-size: 16px; color:#6e6e73;">11" Wi‑Fi 256GB черный</span></div>
+                <div class="specs">
+                    <i class="fas fa-tablet-alt"></i> Ultra Retina XDR (Tandem OLED)<br>
+                    <i class="fas fa-microchip"></i> Чип M5 (9‑ядер CPU / 10‑ядер GPU)<br>
+                    <i class="fas fa-memory"></i> 12/16ГБ RAM, 256ГБ – 2ТБ<br>
+                    <i class="fas fa-wifi"></i> Wi-Fi 7, Apple Intelligence
+                </div>
+                <div class="price-badge">
+                    89 990 ₽
+                    <span class="price-old">129 990 ₽</span>
+                </div>
+                <div class="installment"><i class="fas fa-credit-card"></i> от 3 750 ₽/мес в рассрочку 0%</div>
+                <button class="btn-order order-trigger" data-product="iPad Pro M5 Wi-Fi 256GB черный"><i class="fas fa-shopping-bag"></i> Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="contacts" style="scroll-margin-top: 100px;"></div>
+    <div class="info-section">
+        <div class="contact-form" id="order">
+            <h3><i class="fas fa-pen-alt"></i> Оставить заявку</h3>
+            <p style="margin-bottom: 24px; color:#6e6e73;">Менеджер свяжется с вами в течение 15 минут</p>
+            <form id="orderForm">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="phone" placeholder="Номер телефона" required>
+                </div>
+                <div class="form-group">
+                    <select id="productSelect">
+                        <option value="iPhone 17 Pro Max 512GB Cosmic Orange">iPhone 17 Pro Max (Cosmic Orange) — 109 990 ₽</option>
+                        <option value="iPad Pro M5 256GB черный">iPad Pro M5 Wi‑Fi 256GB — 89 990 ₽</option>
+                        <option value="Другое устройство">Другое устройство Apple</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea rows="3" id="message" placeholder="Комментарий к заказу (доставка, цвет, память)"></textarea>
+                </div>
+                <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Отправить заявку</button>
+            </form>
+            <div style="margin-top: 24px; font-size: 14px; background:#f5f5f7; border-radius: 20px; padding: 16px;">
+                <i class="fas fa-headset"></i> Горячая линия: <strong>8 800 555 35 35</strong> (ежедневно 10–21)
+            </div>
+        </div>
+
+        <div class="map-block">
+            <h3><i class="fas fa-map-marker-alt"></i> Наш шоурум</h3>
+            <div class="address-card">
+                <p><i class="fas fa-location-dot"></i> <strong>Центральный магазин iStore</strong><br>г. Москва, ул. Тверская, 15с1 (м. Охотный Ряд)<br>Ежедневно: 10:00 – 22:00</p>
+                <p style="margin-top: 12px;"><i class="fas fa-car"></i> Бесплатная парковка для клиентов | <i class="fas fa-gem"></i> Premium lounge</p>
+            </div>
+            <div id="map"></div>
+            <p style="margin-top: 16px; font-size: 13px; color:#6e6e73;"><i class="fas fa-subway"></i> 3 минуты от метро, шоурум с живыми демо-образцами</p>
+        </div>
+    </div>
+
+    <div style="background: #ffffff; border-radius: 36px; padding: 32px; margin: 40px 0;">
+        <h3 style="font-size: 24px; margin-bottom: 12px;"><i class="fas fa-chart-simple"></i> Результаты тестов (лаборатория iStore)</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between;">
+            <div style="flex:1; background:#f9f9fb; border-radius: 24px; padding: 20px;">
+                <h4>📱 iPhone 17 Pro Max</h4>
+                <p><strong>Geekbench 6:</strong> 3895 (одноядро) / 9746 (многоядро)<br>
+                <strong>AnTuTu:</strong> 2 094 047 баллов<br>
+                Система охлаждения испарительной камерой, Wi-Fi 7</p>
+            </div>
+            <div style="flex:1; background:#f9f9fb; border-radius: 24px; padding: 20px;">
+                <h4>📱 iPad Pro M5 (2025)</h4>
+                <p><strong>Geekbench 6:</strong> 4133 / 15 577 баллов<br>
+                <strong>AnTuTu 10:</strong> более 3,1 млн<br>
+                <strong>Metal:</strong> 74 568 баллов (+34% к M4)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-links">
+            <span>© 2025 iStore Russia</span>
+            <span>Политика конфиденциальности</span>
+            <span>Публичная оферта</span>
+            <span><i class="fab fa-instagram"></i> Instagram</span>
+        </div>
+        <p>Все права защищены. Информация не является публичной офертой. Наличие и цены уточняйте у менеджеров.<br>
+        *Apple, iPhone, iPad являются товарными знаками Apple Inc.</p>
+    </div>
+</footer>
+
+<div id="toastMsg" class="notification">✓ Заявка принята! Свяжемся скоро.</div>
+
+<script>
+    // Яндекс Карта
+    ymaps.ready(init);
+    function init() {
+        var myMap = new ymaps.Map("map", {
+            center: [55.7591, 37.6138],
+            zoom: 16,
+            controls: ['zoomControl', 'fullscreenControl']
+        });
+        
+        var placemark = new ymaps.Placemark([55.7591, 37.6138], {
+            hintContent: 'iStore Premium',
+            balloonContent: '<strong>iStore Тверская</strong><br>ул. Тверская, 15с1<br>Ежедневно 10:00–22:00<br>🔥 Скидки до 40%'
+        }, {
+            preset: 'islands#redDotIcon',
+            iconColor: '#0071e3'
+        });
+        
+        myMap.geoObjects.add(placemark);
+        myMap.behaviors.enable(['drag', 'scrollZoom', 'dblClickZoom']);
+    }
+
+    const toast = document.getElementById('toastMsg');
+    function showToast(msg) {
+        toast.textContent = msg || "✓ Заявка принята! Свяжемся скоро.";
+        toast.style.opacity = '1';
+        setTimeout(() => { toast.style.opacity = '0'; }, 3000);
+    }
+
+    const orderBtns = document.querySelectorAll('.order-trigger');
+    const productSelect = document.getElementById('productSelect');
+    orderBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const productName = btn.getAttribute('data-product');
+            if (productSelect) {
+                for(let i=0; i<productSelect.options.length; i++) {
+                    if(productSelect.options[i].value.includes(productName.split(' ')[0]) || productSelect.options[i].value === productName) {
+                        productSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+                document.getElementById('order').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
+    });
+
+    const form = document.getElementById('orderForm');
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        if(!name || !phone) {
+            showToast("⚠️ Пожалуйста, укажите имя и телефон");
+            return;
+        }
+        const product = productSelect.options[productSelect.selectedIndex]?.text || 'не выбрано';
+        const comment = document.getElementById('message').value;
+        console.log(`Заявка: ${name}, ${phone}, товар: ${product}, коммент: ${comment}`);
+        showToast(`Спасибо, ${name}! Менеджер перезвонит на ${phone} в ближайшее время.`);
+        form.reset();
+        document.getElementById('name').value = '';
+        document.getElementById('phone').value = '';
+        document.getElementById('message').value = '';
+        productSelect.selectedIndex = 0;
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if(href && href.startsWith('#')) {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
